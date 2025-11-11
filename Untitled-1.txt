@@ -1,0 +1,65 @@
+// ng new component-demo
+// cd component-demo
+//ng generate component student
+// code .
+
+
+
+//Open student.ts
+import { Component, Input } from '@angular/core';
+
+@Component({
+  selector: 'app-student',
+  standalone: true,
+  templateUrl: './student.html',
+  styleUrls: ['./student.css']
+})
+export class StudentComponent {
+  studentName: string = 'Tanushree';
+
+  @Input() parentMessage: string = '';
+}
+
+//student.component.html:
+
+<h3>Student Component</h3>
+
+<p>Student Name: {{ studentName }}</p>
+<p>Message from Parent: {{ parentMessage }}</p>
+
+
+
+//app.ts
+import { Component } from '@angular/core';
+import { StudentComponent } from './student/student';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [StudentComponent],
+  templateUrl: './app.html',
+  styleUrls: ['./app.css']
+})
+export class AppComponent {
+  parentMsg = 'Hello from Parent Component!';
+}
+
+
+//app.html
+<h2>Parent Component</h2>
+<p>{{ parentMsg }}</p>
+
+<hr>
+
+<app-student [parentMessage]="parentMsg"></app-student>
+
+// main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app';
+
+bootstrapApplication(AppComponent);
+
+
+......Ctrl + C
+ng serve --open
+
